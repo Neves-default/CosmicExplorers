@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NASA Farm Navigators - Mission Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles2.css"/>
+
+  <!-- Script -->
+  <script src="app2.js" defer></script>
+</head>
+<body>
+  <!-- Background Canvas -->
+  <canvas id="earthCanvas"></canvas>
+  <div class="gradient-overlay" aria-hidden="true"></div>
+
+  <!-- Welcome Modal -->
+  <div class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-content">
+      <div class="modal-icon" aria-hidden="true">🛰️</div>
+      <h2 class="modal-title" id="welcomeTitle">Welcome, Agricultural Commander!</h2>
+      <p class="modal-text">
+        NASA data indicates vegetation variations across the European sector. 
+        Prepare for your first mission:<br><br>
+        <strong style="color: #00E676;">Analyze the agricultural status of Aveiro.</strong>
+      </p>
+      <button class="btn-modal" id="btnCloseWelcome">View Map</button>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dashboard-container">
+    <!-- Top Bar -->
+    <header class="mission-header">
+      <div class="header-left">
+        <div class="logo-small" aria-hidden="true">🌍</div>
+        <div class="user-info">
+          <h1>Agricultural Commander</h1>
+          <div class="user-level">Level 1 • Beginner</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn-mission" id="btnStartMission">Start Mission</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Central Panel - Map -->
+      <section class="mission-map" aria-label="Global Mission Map">
+        <h2 class="map-title">🌍 Global Mission Map</h2>
+        <div class="earth-container">
+          <div class="earth-globe" id="earthGlobe" aria-hidden="true">
+            <!-- Hotspots -->
+            <button class="hotspot green" style="top: 35%; left: 48%;"
+              data-name="Portugal - Aveiro" data-ndvi="0.28" data-temp="26°C" data-umidade="12%"
+              aria-label="Portugal - Aveiro"></button>
+
+            <button class="hotspot yellow" style="top: 40%; left: 25%;"
+              data-name="Brazil - São Paulo" data-ndvi="0.42" data-temp="28°C" data-umidade="18%"
+              aria-label="Brazil - São Paulo"></button>
+
+            <button class="hotspot red" style="top: 55%; left: 65%;"
+              data-name="India - Punjab" data-ndvi="0.19" data-temp="34°C" data-umidade="8%"
+              aria-label="India - Punjab"></button>
+
+            <button class="hotspot green" style="top: 30%; left: 75%;"
+              data-name="China - Henan" data-ndvi="0.68" data-temp="22°C" data-umidade="25%"
+              aria-label="China - Henan"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="Information and Navigation">
+        <!-- NASA Data -->
+        <div class="panel">
+          <h3 class="panel-title">📊 NASA Data</h3>
+          <div class="data-item">
+            <span class="data-label">Global NDVI Average</span>
+            <span class="data-value">0.47</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">Temperature</span>
+            <span class="data-value">26°C</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">Soil Moisture</span>
+            <span class="data-value">12%</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">Rainfall (48h)</span>
+            <span class="data-value">8 mm</span>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="panel">
+          <h3 class="panel-title">🌱 Progress</h3>
+          <div class="progress-item">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+              <span class="data-label">Completed Missions</span>
+              <span class="data-value">3/12</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <div class="progress-fill" style="width: 25%;"></div>
+            </div>
+          </div>
+          <div class="data-item">
+            <span class="data-label">Sustainability Points</span>
+            <span class="data-value">230 🌿</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">Global Ranking</span>
+            <span class="data-value">#18</span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="panel" aria-label="Menu">
+          <h3 class="panel-title">🧭 Navigation</h3>
+          <div class="menu-nav">
+            <button class="menu-item" data-section="missions">
+              <span class="menu-icon">🧭</span>
+              <span class="menu-text">Mission Map</span>
+            </button>
+            <button class="menu-item" data-section="learning">
+              <span class="menu-icon">📚</span>
+              <span class="menu-text">Learning Center</span>
+            </button>
+            <button class="menu-item" data-section="simulations">
+              <span class="menu-icon">🧪</span>
+              <span class="menu-text">Simulations</span>
+            </button>
+            <button class="menu-item" data-section="ranking">
+              <span class="menu-icon">🏆</span>
+              <span class="menu-text">Global Ranking</span>
+            </button>
+            <button class="menu-item" data-section="settings">
+              <span class="menu-icon">⚙️</span>
+              <span class="menu-text">Settings</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite">
+    <h4 id="tooltipTitle"></h4>
+    <p id="tooltipNDVI"></p>
+    <p id="tooltipTemp"></p>
+    <p id="tooltipUmidade"></p>
+  </div>
+</body>
+</html>

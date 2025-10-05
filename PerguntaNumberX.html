@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NASA Farm Navigators - Aveiro Mission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles3.css" />
+</head>
+<body>
+  <!-- Star Background -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div>
+        <div class="header-title">🛰️ NASA Farm Navigators | Aveiro Mission</div>
+        <div class="header-subtitle">MODIS Terra Satellite, September 2025</div>
+      </div>
+      <button class="btn-exit" id="endMissionBtn">End Mission</button>
+    </div>
+    <div class="progress-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Introduction -->
+    <section class="intro-block" aria-labelledby="introTitle">
+      <p id="introTitle">This two animations of Portugal shows variations during a month of the NDVI index and the variations of clouds captured by NASA satellites.</p>
+      <p>Analyze the colors and the variations and identify what might be happening int our contry.</p>
+    </section>
+
+    <!-- NDVI Image -->
+    <section class="image-container" aria-label="NDVI Image of Aveiro">
+      <div class="ndvi-image-wrapper">
+        <!-- Replace the src with your own image -->
+        <img src="gif1.gif" alt="Aveiro NDVI" class="ndvi-image" id="ndviImage">
+        <!--<div class="tooltip" id="tooltip" role="status" aria-live="polite">
+          <p><strong>NDVI:</strong> 0.28 – weak vegetation</p>
+          <p><strong>Soil Moisture:</strong> 8%</p>
+          <p><strong>Temperature:</strong> 34°C</p>
+        </div>-->
+      </div>
+    </section>
+
+    <!-- Question 1 -->
+    <section class="question-block" id="question1" aria-labelledby="q1Title">
+      <h2 class="question-title" id="q1Title">
+        How did variation in cloud cover influence agricultural vegetation vigor during September 2025?
+      </h2>
+
+      <div class="options-grid" data-question="1">
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">🌿</span>
+          <span class="option-text">Vegetation did not vary significantly, remaining stable throughout the month.</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">☁️</span>
+          <span class="option-text">The vegetation showed a rapid increase in vigor due to the greater incidence of clouds.</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🥀</span>
+          <span class="option-text">Vegetation suffered a sharp reduction in vigor in all areas with clouds.</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🟫</span>
+          <span class="option-text">Vegetation vigor showed extremely pronounced daily fluctuations, reflecting every cloud change.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 1 -->
+    <section class="feedback-block" id="feedback1" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon1"></span>
+        <h3 class="feedback-title" id="feedbackTitle1"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText1"></p>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="question-block hidden" id="question2" aria-labelledby="q2Title">
+      <h2 class="question-title" id="q2Title">
+        During September 2025, satellite imagery showed temporary variations in cloud cover, but agricultural vegetation remained stable. What would be the best strategy for planning agricultural activities in this context?
+      </h2>
+
+      <div class="options-grid" data-question="2">
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">⏱️</span>
+          <span class="option-text">Immediately adjust all agricultural practices whenever there is an increase in cloud cover, even if it is only for a few hours.</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🌿</span>
+          <span class="option-text">Completely ignore satellite monitoring, as small cloud variations never affect agriculture.</span>
+        </button>
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">🧪</span>
+          <span class="option-text">Base irrigation, fertilization, and harvesting decisions on long-term trends in vegetation vigor, not temporary cloud changes.</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🛰️</span>
+          <span class="option-text">Focus monitoring only on the cloudiest days, discarding images from sunny days.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 2 -->
+    <section class="feedback-block" id="feedback2" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon2"></span>
+        <h3 class="feedback-title" id="feedbackTitle2"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText2"></p>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-block" id="summary" aria-labelledby="summaryTitle">
+      <h2 class="summary-title" id="summaryTitle">🌿 Rescue Mission Completed!</h2>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <div>Initial NDVI</div>
+          <div class="stat-value">0.48</div>
+        </div>
+        <div class="stat-item">
+          <div>Final NDVI</div>
+          <div class="stat-value">0.64</div>
+        </div>
+        <div class="stat-item">
+          <div>Soil Improved</div>
+          <div class="stat-value">+10%</div>
+        </div>
+      </div>
+      <button class="btn-continue" id="nextMissionBtn">Continue to Next Analysis →</button>
+    </section>
+  </main>
+
+  <script src="app5.js"></script>
+</body>
+</html>

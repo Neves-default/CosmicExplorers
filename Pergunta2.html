@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NASA Farm Navigators - Aveiro Mission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles3.css" />
+</head>
+<body>
+  <!-- Star Background -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div>
+        <div class="header-title">🛰️ NASA Farm Navigators | Aveiro Mission</div>
+        <div class="header-subtitle">MODIS Terra Satellite, September 2025</div>
+      </div>
+      <button class="btn-exit" id="endMissionBtn">End Mission</button>
+    </div>
+    <div class="progress-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Introduction -->
+    <section class="intro-block" aria-labelledby="introTitle">
+      <p id="introTitle">This image of Aveiro shows the distribution of different land covers captured by NASA satellites.</p>
+    </section>
+
+    <!--NDVI Image-->
+    <section class="image-container" aria-label="NDVI Image of Aveiro">
+      <div class="ndvi-image-wrapper">
+        <!--Replace the src with your own image-->
+        <img src="img2.png" alt="Aveiro land cover" class="ndvi-image" id="ndviImage">
+        <div class="tooltip" id="tooltip" role="status" aria-live="polite">
+          <p><strong>Land cover</strong></p>
+          <p><strong></strong></p>
+          <p><strong></strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question 1 -->
+    <section class="question-block" id="question1" aria-labelledby="q1Title">
+      <h2 class="question-title" id="q1Title">
+        The yellow areas represent cropland areas.
+        Which of these locations, providing these cropland areas, could be vulnerable to flooding that might affect cropland productivity?
+      </h2>
+
+      <div class="options-grid" data-question="1">
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🌾</span>
+          <span class="option-text">Santo António de Vagos</span>
+        </button>
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">🐚</span>
+          <span class="option-text">Gafanha da Boa Hora</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">⚓</span>
+          <span class="option-text">Near Ílhavo</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🏠</span>
+          <span class="option-text">Down of Aradas</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 1 -->
+    <section class="feedback-block" id="feedback1" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon1"></span>
+        <h3 class="feedback-title" id="feedbackTitle1"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText1"></p>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="question-block hidden" id="question2" aria-labelledby="q2Title">
+      <h2 class="question-title" id="q2Title">What should we <strong>NOT</strong> do when managing a crop located close to a water body?</h2>
+
+      <div class="options-grid" data-question="2">
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">🧪</span>
+          <span class="option-text">Use a lot of chemicals to fertilize the soil</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🌳</span>
+          <span class="option-text">Maintain a buffer zone with a strip of vegetation between the water and the crop</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">💧</span>
+          <span class="option-text">Avoid over-irrigation because of the water body closeness</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🔬</span>
+          <span class="option-text">Keep water quality under control</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 2 -->
+    <section class="feedback-block" id="feedback2" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon2"></span>
+        <h3 class="feedback-title" id="feedbackTitle2"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText2"></p>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-block" id="summary" aria-labelledby="summaryTitle">
+      <h2 class="summary-title" id="summaryTitle">🌿 Aveiro Mission Completed!</h2>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <div>Initial NDVI</div>
+          <div class="stat-value">0.32</div>
+        </div>
+        <div class="stat-item">
+          <div>Final NDVI</div>
+          <div class="stat-value">0.48</div>
+        </div>
+        <div class="stat-item">
+          <div>Water Optimized</div>
+          <div class="stat-value">-15%</div>
+        </div>
+        <div class="stat-item">
+          <div>Soil Improved</div>
+          <div class="stat-value">+10%</div>
+        </div>
+      </div>
+      <button class="btn-continue" id="nextMissionBtn">Continue to Next Analysis →</button>
+    </section>
+  </main>
+
+  <script src="app4.js"></script>
+</body>
+</html>

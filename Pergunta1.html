@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NASA Farm Navigators - Aveiro Mission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles3.css" />
+</head>
+<body>
+  <!-- Star Background -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div>
+        <div class="header-title">🛰️ NASA Farm Navigators | Aveiro Mission</div>
+        <div class="header-subtitle">MODIS Terra Satellite, September 2025</div>
+      </div>
+      <button class="btn-exit" id="endMissionBtn">End Mission</button>
+    </div>
+    <div class="progress-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Introduction -->
+    <section class="intro-block" aria-labelledby="introTitle">
+      <p id="introTitle">This image of Aveiro shows variations in the NDVI index captured by NASA satellites.</p>
+      <p>Analyze the colors and identify what might be happening with the local vegetation.</p>
+    </section>
+
+    <!-- NDVI Image -->
+    <section class="image-container" aria-label="NDVI Image of Aveiro">
+      <div class="ndvi-image-wrapper">
+        <!-- Replace the src with your own image -->
+        <img src="img1.png" alt="Aveiro NDVI" class="ndvi-image" id="ndviImage">
+        <div class="tooltip" id="tooltip" role="status" aria-live="polite">
+          <p><strong>NDVI:</strong> 0.28 – weak vegetation</p>
+          <p><strong>Soil Moisture:</strong> 8%</p>
+          <p><strong>Temperature:</strong> 34°C</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question 1 -->
+    <section class="question-block" id="question1" aria-labelledby="q1Title">
+      <h2 class="question-title" id="q1Title">
+        The central and western areas of Aveiro appear brown, while the southern and southeastern regions are greener. 
+        What does this indicate about the condition of the vegetation?
+      </h2>
+
+      <div class="options-grid" data-question="1">
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🌿</span>
+          <span class="option-text">Vegetation is uniformly healthy across the entire region</span>
+        </button>
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">💧</span>
+          <span class="option-text">Brown areas indicate lack of irrigation or dry soil</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">☀️</span>
+          <span class="option-text">High temperature but no impact on vegetation</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🧱</span>
+          <span class="option-text">Compacted soil (urbanization) throughout the area</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 1 -->
+    <section class="feedback-block" id="feedback1" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon1"></span>
+        <h3 class="feedback-title" id="feedbackTitle1"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText1"></p>
+    </section>
+
+    <!-- Question 2 -->
+    <section class="question-block hidden" id="question2" aria-labelledby="q2Title">
+      <h2 class="question-title" id="q2Title">Which action is most appropriate to improve NDVI in the brown areas?</h2>
+
+      <div class="options-grid" data-question="2">
+        <button class="option-card" data-correct="true">
+          <span class="option-icon">💧</span>
+          <span class="option-text">Implement sensor-controlled irrigation</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🧪</span>
+          <span class="option-text">Apply concentrated chemical fertilizers</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">☀️</span>
+          <span class="option-text">Add shading structures to reduce sunlight</span>
+        </button>
+        <button class="option-card" data-correct="false">
+          <span class="option-icon">🌾</span>
+          <span class="option-text">Expand planting only in already green areas</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback 2 -->
+    <section class="feedback-block" id="feedback2" aria-live="polite">
+      <div class="feedback-header">
+        <span class="feedback-icon" id="feedbackIcon2"></span>
+        <h3 class="feedback-title" id="feedbackTitle2"></h3>
+      </div>
+      <p class="feedback-text" id="feedbackText2"></p>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-block" id="summary" aria-labelledby="summaryTitle">
+      <h2 class="summary-title" id="summaryTitle">🌿 Aveiro Mission Completed!</h2>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <div>Initial NDVI</div>
+          <div class="stat-value">0.32</div>
+        </div>
+        <div class="stat-item">
+          <div>Final NDVI</div>
+          <div class="stat-value">0.48</div>
+        </div>
+        <div class="stat-item">
+          <div>Water Optimized</div>
+          <div class="stat-value">-15%</div>
+        </div>
+        <div class="stat-item">
+          <div>Soil Improved</div>
+          <div class="stat-value">+10%</div>
+        </div>
+      </div>
+      <button class="btn-continue" id="nextMissionBtn">Continue to Next Analysis →</button>
+    </section>
+  </main>
+
+  <script src="app3.js"></script>
+</body>
+</html>
